@@ -1,0 +1,26 @@
+[project]
+name = "python-drf"
+version = "0.1.0"
+description = ""
+authors = [
+    {name = "Владислав",email = "tsuva01032005@gmail.com"}
+]
+requires-python = "^3.14"
+dependencies = [
+    "djangorestframework (>=3.17.1,<4.0.0)",
+    "mysqlclient (>=2.2.8,<3.0.0)",
+    "djangorestframework-stubs (>=3.17.0,<4.0.0)",
+    "dotenv (>=0.9.9,<0.10.0)",
+    "django-dotenv (>=1.4.2,<2.0.0)",
+    "django-filter (>=25.2,<26.0)"
+]
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[dependency-groups]
+dev = [
+    "isort (>=8.0.1,<9.0.0)"
+]
