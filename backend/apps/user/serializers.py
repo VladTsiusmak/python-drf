@@ -5,6 +5,8 @@ from rest_framework import serializers
 from apps.user.models import ProfileModel
 
 UserModel = get_user_model()
+
+
 class ProfileSerializer(serializers.ModelSerializer):
     class Meta:
         model = ProfileModel
@@ -16,6 +18,7 @@ class ProfileSerializer(serializers.ModelSerializer):
             'created_at',
             'updated_at'
         )
+
 
 class UserSerializer(serializers.ModelSerializer):
     profile = ProfileSerializer()
@@ -32,9 +35,9 @@ class UserSerializer(serializers.ModelSerializer):
             'last_login',
             'created_at',
             'updated_at',
-            'profile',
+            'profile'
         )
-        read_only_fields = ('id', 'is_active', 'is_staff', 'is_superuser', 'last_login', 'created_at', 'updated_at')
+        read_only_fields = ('id', 'is_active','is_staff','is_superuser','last_login','created_at','updated_at')
         extra_kwargs = {
             'password': {
                 'write_only': True,

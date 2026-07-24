@@ -2,19 +2,20 @@
 name = "python-drf"
 version = "0.1.0"
 description = ""
-authors = ["Владислав <tsuva01032005@gmail.com>"]
+authors = ["Vitalii Demchyshyn <demchyshyn.v87@gmail.com>"]
+readme = "README.md"
 
 [tool.poetry.dependencies]
 python = "^3.12"
-djangorestframework = "^3.17.1"
-mysqlclient = "^2.2.8"
-djangorestframework-stubs = "^3.17.0"
-django-filter = "^25.2"
-djangorestframework-simplejwt = "^5.5.1"
+djangorestframework = "^3.15.2"
+mysqlclient = "^2.2.6"
+django-filter = "^24.3"
+djangorestframework-simplejwt = "^5.3.1"
+
 
 [tool.poetry.group.dev.dependencies]
-isort = "^8.0.1"
+isort = "^5.13.2"
 
 [build-system]
-requires = ["poetry-core>=2.0.0,<3.0.0"]
+requires = ["poetry-core"]
 build-backend = "poetry.core.masonry.api"

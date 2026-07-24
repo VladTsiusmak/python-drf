@@ -2,7 +2,7 @@ FROM python:3.12-alpine
 
 MAINTAINER Some Dev
 
-ENV PYTHONDONTWRITEBYCODE=1 \
+ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PIP_NO_CACHE_DIR=off \
     PIP_DISABLE_PIP_VERSION_CHECK=on \
@@ -26,4 +26,4 @@ COPY pyproject.toml /app/
 
 RUN poetry config virtualenvs.create false
 RUN poetry lock
-RUN poetry install --no-root
+RUN poetry install

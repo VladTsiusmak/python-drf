@@ -1,28 +1,24 @@
-from rest_framework.generics import ListCreateAPIView, RetrieveUpdateDestroyAPIView
-from rest_framework.permissions import AllowAny, IsAuthenticated
-
-from django_filters.rest_framework import DjangoFilterBackend
+from rest_framework.generics import CreateAPIView, ListAPIView, ListCreateAPIView, RetrieveUpdateDestroyAPIView
+from rest_framework.permissions import AllowAny, IsAdminUser, IsAuthenticated, IsAuthenticatedOrReadOnly
+from rest_framework.request import Request
 
 from apps.pizza.filter import PizzaFilter
 from apps.pizza.models import PizzaModel
 from apps.pizza.serializers import PizzaSerializer
 
 
-class PizzaListCreateView(ListCreateAPIView):
+class PizzaListCreateView(ListAPIView):
     serializer_class = PizzaSerializer
-
-    def get_queryset(self):
-        queryset = PizzaModel.objects.all()
-
-        only_margarita = self.request.query_params.get('only_margarita')
-
-        if only_margarita == 'true':
-            queryset = PizzaModel.objects.only_margarita()
-
-        return queryset
-    filter_backends = (DjangoFilterBackend,)
+    queryset = PizzaModel.objects.all()
     filterset_class = PizzaFilter
     permission_classes = (AllowAny,)
+    # permission_classes = (IsAuthenticated,)
+    # pagination_class = None
+
+    # def get_queryset(self):
+    #     request:Request = self.request
+    #     return filter_pizza(request.query_params)
+
 
 class PizzaRetrieveUpdateDestroyView(RetrieveUpdateDestroyAPIView):
     serializer_class = PizzaSerializer

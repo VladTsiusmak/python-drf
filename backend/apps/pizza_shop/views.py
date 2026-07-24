@@ -2,6 +2,7 @@ from rest_framework import status
 from rest_framework.generics import GenericAPIView, ListCreateAPIView
 from rest_framework.response import Response
 
+from apps.pizza.models import PizzaModel
 from apps.pizza.serializers import PizzaSerializer
 from apps.pizza_shop.models import PizzaShopModel
 from apps.pizza_shop.serializer import PizzaShopSerializer
@@ -10,6 +11,7 @@ from apps.pizza_shop.serializer import PizzaShopSerializer
 class PizzaShopListCreateView(ListCreateAPIView):
     serializer_class = PizzaShopSerializer
     queryset = PizzaShopModel.objects.all()
+
 
 class PizzaShopAddPizzaView(GenericAPIView):
     queryset = PizzaShopModel.objects.all()

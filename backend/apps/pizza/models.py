@@ -20,12 +20,14 @@ class DaysChoices(models.TextChoices):
 class PizzaModel(BaseModel):
     class Meta:
         db_table = 'pizzas'
-        
-    # name = models.CharField(max_length=20)
+        ordering = ('-id',)
+
+    # name = models.CharField(max_length=20, blank=True)
+    # name = models.CharField(max_length=20, blank=True)
     # size = models.IntegerField(default=25)
     # price = models.FloatField(null=True)
     # pizza_shop = models.ForeignKey(PizzaShopModel, on_delete=models.CASCADE, related_name='pizzas')
-    name = models.CharField(max_length=20, validators=[V.RegexValidator(RegexEnum.NAME.pattern, RegexEnum.NAME.msg)])
+    name = models.CharField(max_length=20,validators=[V.RegexValidator(RegexEnum.NAME.pattern, RegexEnum.NAME.msg)] )
     size = models.IntegerField(validators=[V.MinValueValidator(1), V.MaxValueValidator(100)])
     price = models.FloatField()
     day = models.CharField(max_length=9, choices=DaysChoices.choices)

@@ -15,4 +15,3 @@ class PagePagination(PageNumberPagination):
             'next':bool(self.get_next_link()),
             'data':data
         })
-
