@@ -6,7 +6,7 @@ from apps.pizza.models import PizzaModel
 class PizzaSerializer(serializers.ModelSerializer):
     class Meta:
         model = PizzaModel
-        fields = ('id', 'name', 'size', 'price', 'day', 'updated_at', 'created_at')
+        fields = ('id', 'name', 'size', 'price', 'day','pizza_shop', 'updated_at', 'created_at')
 
     def validate_price(self, price):
         if price <= 0:
@@ -21,3 +21,8 @@ class PizzaSerializer(serializers.ModelSerializer):
             raise serializers.ValidationError('Price cannot be equal to size')
 
         return attrs
+
+class PizzaPhotoSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = PizzaModel
+        fields = ('photo',)
