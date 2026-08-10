@@ -23,6 +23,7 @@ urlpatterns = [
     path('api/pizza_shops', include('apps.pizza_shop.urls')),
     path('api/auth', include('apps.auth.urls')),
     path('api/users', include('apps.user.urls')),
+    
 
 ]
 
