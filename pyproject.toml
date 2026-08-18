@@ -2,7 +2,7 @@
 name = "python-drf"
 version = "0.1.0"
 description = ""
-authors = ["Vitalii Demchyshyn <demchyshyn.v87@gmail.com>"]
+authors = ["Vladyslav Tsiusmak <tsuva01032005@gmail.com>"]
 readme = "README.md"
 
 [tool.poetry.dependencies]
