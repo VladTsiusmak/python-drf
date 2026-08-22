@@ -68,6 +68,33 @@ class ChatConsumer(GenericAsyncAPIConsumer):
             },
         )
 
+    @action()
+    async def update_message(self, data, request_id, action):
+        await self.channel_layer.group_send(
+            self.room_name,
+            {
+                'type': 'sender',
+                'action': 'update_message',
+                'id': request_id,
+                'message': data,
+                'user': self.user_name,
+            }
+        )
+
+    @action()
+    async def delete_message(self, data, request_id, action):
+        await self.channel_layer.group_send(
+            self.room_name,
+            {
+                'type':'sender',
+                'action': 'delete_message',
+                'id': data,
+                'request_id': request_id,
+                'user': self.user_name,
+            }
+        )
+
+
     @database_sync_to_async
     def get_user_name(self):
         return str(self.scope['user'])

@@ -1,8 +1,7 @@
 from typing import Type
 
 from django.contrib.auth import get_user_model
-
-from rest_framework.generics import get_object_or_404
+from django.shortcuts import get_object_or_404
 
 from core.enums.action_token_enum import ActionTokenEnum
 from core.exceptions.jwt_exception import JWTException
