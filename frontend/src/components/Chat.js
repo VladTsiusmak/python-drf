@@ -44,8 +44,7 @@ const Chat = () => {
 
         client.onmessage = ({data}) => {
             const response = JSON.parse(data);
-
-            console.log("WebSocket response:", response);
+            
 
             // DELETE
             if (response.action === "delete_message") {
