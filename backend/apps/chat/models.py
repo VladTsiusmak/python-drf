@@ -1,15 +1,19 @@
-from django.conf import settings
+from django.contrib.auth import get_user_model
 from django.db import models
 
-
-class Message(models.Model):
-    user = models.ForeignKey(
-        settings.AUTH_USER_MODEL,
-        on_delete=models.CASCADE,
-    )
-    room = models.CharField(max_length=255)
-    text = models.TextField()
-    created_at = models.DateTimeField(auto_now_add=True)
+UserModel = get_user_model()
+class ChatRoomModels(models.Model):
+    class Meta:
+        db_table = 'chat_room'
+    name = models.CharField(max_length=50)
 
     def __str__(self):
-        return f'{self.user}: {self.text}'
+        return self.name
+
+class MessageModel(models.Model):
+    class Meta:
+        db_table = 'chat_message'
+
+    room = models.ForeignKey(ChatRoomModels, on_delete=models.CASCADE, related_name='messages')
+    user = models.ForeignKey(UserModel, on_delete=models.CASCADE, related_name='messages')
+    text = models.TextField()
