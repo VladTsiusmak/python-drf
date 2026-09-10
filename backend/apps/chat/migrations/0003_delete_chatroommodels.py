@@ -9,8 +9,4 @@ class Migration(migrations.Migration):
         ('chat', '0002_chatroommodel_alter_messagemodel_room_and_more'),
     ]
 
-    operations = [
-        migrations.DeleteModel(
-            name='ChatRoomModels',
-        ),
-    ]
+    operations = []

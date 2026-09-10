@@ -13,21 +13,30 @@ class Migration(migrations.Migration):
     ]
 
     operations = [
-        migrations.CreateModel(
-            name='ChatRoomModel',
-            fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('name', models.CharField(max_length=50)),
-                ('is_privet', models.BooleanField(default=False)),
-                ('users', models.ManyToManyField(related_name='chat_rooms', to=settings.AUTH_USER_MODEL)),
-            ],
-            options={
-                'db_table': 'chat_room',
-            },
+        migrations.RenameModel(
+            old_name='ChatRoomModels',
+            new_name='ChatRoomModel',
+        ),
+        migrations.AddField(
+            model_name='chatroommodel',
+            name='is_privet',
+            field=models.BooleanField(default=False),
+        ),
+        migrations.AddField(
+            model_name='chatroommodel',
+            name='users',
+            field=models.ManyToManyField(
+                related_name='chat_rooms',
+                to=settings.AUTH_USER_MODEL,
+            ),
         ),
         migrations.AlterField(
             model_name='messagemodel',
             name='room',
-            field=models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='messages', to='chat.chatroommodel'),
+            field=models.ForeignKey(
+                on_delete=django.db.models.deletion.CASCADE,
+                related_name='messages',
+                to='chat.chatroommodel',
+            ),
         ),
     ]
